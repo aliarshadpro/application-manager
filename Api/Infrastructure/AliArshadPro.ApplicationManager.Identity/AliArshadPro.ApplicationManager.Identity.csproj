@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Common\AliArshadPro.ApplicationManager.Common\AliArshadPro.ApplicationManager.Common.csproj" />
+		<ProjectReference Include="..\..\Core\AliArshadPro.ApplicationManager.Application\AliArshadPro.ApplicationManager.Application.csproj" />
+	</ItemGroup>
+
+</Project>

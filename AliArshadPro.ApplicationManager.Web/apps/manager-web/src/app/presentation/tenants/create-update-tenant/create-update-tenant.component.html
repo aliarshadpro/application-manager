@@ -1,0 +1,41 @@
+<form [formGroup]="createUpdateTenantForm()!" (ngSubmit)="onSubmitCreateUpdateTenant()" class="flex flex-col gap-6">
+  @if (selector.error()) {
+    <div class="p-error mb-4">{{ selector.error() }}</div>
+  }
+
+  @if (selector.selectedTenant()) {
+    <input type="hidden" formControlName="id" />
+  }
+  <div>
+    <label for="organizationName" class="block font-bold mb-3">Name</label>
+    <input type="text" pInputText id="organizationName" formControlName="organizationName"
+           fluid class="mb-3" />
+    @if (createUpdateTenantForm()?.get('organizationName')?.invalid && createUpdateTenantForm()?.get('organizationName')?.touched) {
+      @if (createUpdateTenantForm()?.get('organizationName')?.hasError('required')) {
+        <p-message severity="error" size="small" variant="simple">Organization name is required.</p-message>
+      } @else if (createUpdateTenantForm()?.get('organizationName')?.hasError('minlength')) {
+        <p-message severity="error" size="small" variant="simple">Organization name must be at least 3 characters
+          long.
+        </p-message>
+      } @else if (createUpdateTenantForm()?.get('organizationName')?.hasError('pattern')) {
+        <p-message severity="error" size="small" variant="simple">Organization name can only contain letters, numbers,
+          and spaces.
+        </p-message>
+      }
+    }
+  </div>
+  <div>
+    <label for="url" class="block font-bold mb-3">URL</label>
+    <input type="text" pInputText id="url" formControlName="url"
+           fluid class="mb-3" />
+    @if (createUpdateTenantForm()?.get('url')?.invalid && createUpdateTenantForm()?.get('url')?.touched) {
+      <p-message severity="error" size="small" variant="simple">URL is required.</p-message>
+    }
+  </div>
+  <div class="flex items-center justify-end mt-2 gap-8">
+    <p-button label="Cancel" icon="pi pi-times" text pRipple (onClick)="onCancelCreateUpdateTenant()"
+              [disabled]="selector.loading()" />
+    <p-button label="Save" icon="pi pi-check" pRipple [loading]="selector.loading()"
+              (onClick)="onSubmitCreateUpdateTenant()" />
+  </div>
+</form>

@@ -1,0 +1,21 @@
+<div class="p-6">
+  <div class="mb-6">
+    <h2 class="text-2xl font-semibold text-gray-900">{{ displayTenantName() }}</h2>
+    <p class="text-gray-600 mt-1">Manage tenant users and roles</p>
+  </div>
+
+  <p-tabs value="0">
+    <p-tablist>
+      <p-tab value="0">Users</p-tab>
+      <p-tab value="1">Roles</p-tab>
+    </p-tablist>
+    <p-tabpanels>
+      <p-tabpanel value="0">
+        <app-users></app-users>
+      </p-tabpanel>
+      <p-tabpanel value="1">
+        <app-roles></app-roles>
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
+</div>

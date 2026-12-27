@@ -1,0 +1,1 @@
+export * from './lookups-rest-repository/lookups.rest-repository';

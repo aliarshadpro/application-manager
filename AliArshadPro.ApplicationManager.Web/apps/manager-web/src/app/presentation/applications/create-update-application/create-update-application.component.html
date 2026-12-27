@@ -1,0 +1,153 @@
+<form [formGroup]="createUpdateApplicationForm()!" (ngSubmit)="onSubmitCreateUpdateApplication()" class="flex flex-col gap-6">
+  @if (selector.error()) {
+    <div class="p-error mb-4">{{ selector.error() }}</div>
+  }
+
+  @if (selector.selectedApplication()) {
+    <input type="hidden" formControlName="id" />
+  }
+  
+  <!-- Application Name Section -->
+  <div>
+    <label for="title" class="block font-bold mb-3">Application Name</label>
+    <input type="text" pInputText id="title" formControlName="title"
+           fluid class="mb-3" placeholder="Enter application name" />
+    @if (createUpdateApplicationForm()?.get('title')?.invalid && createUpdateApplicationForm()?.get('title')?.touched) {
+      @if (createUpdateApplicationForm()?.get('title')?.hasError('required')) {
+        <p-message severity="error" size="small" variant="simple">Application name is required.</p-message>
+      } @else if (createUpdateApplicationForm()?.get('title')?.hasError('minlength')) {
+        <p-message severity="error" size="small" variant="simple">Application name must be at least 3 characters long.</p-message>
+      } @else if (createUpdateApplicationForm()?.get('title')?.hasError('pattern')) {
+        <p-message severity="error" size="small" variant="simple">Application name can only contain letters, numbers, and spaces.</p-message>
+      }
+    }
+  </div>
+
+  <p-divider />
+
+  <!-- Services Section -->
+  <div>
+    <div class="flex items-center justify-between mb-4">
+      <h6 class="m-0 font-bold">Services</h6>
+      <p-button label="Add Service" icon="pi pi-plus" severity="secondary" size="small" 
+                (onClick)="addService()" type="button" />
+    </div>
+
+    <div formArrayName="services" class="space-y-6">
+      @for (service of getServicesArray().controls; track $index; let i = $index) {
+        <p-card [formGroupName]="i" class="shadow-sm">
+          <ng-template #header>
+            <div class="flex items-center justify-between p-4 pb-0">
+              <h6 class="m-0 font-semibold">Service {{ i + 1 }}</h6>
+              <p-button icon="pi pi-trash" severity="danger" size="small" [outlined]="true"
+                        (onClick)="removeService(i)" type="button" />
+            </div>
+          </ng-template>
+
+          <div class="space-y-4">
+            <!-- Service Title -->
+            <div>
+              <label [for]="'service-title-' + i" class="block font-medium mb-2">Service Name</label>
+              <input type="text" pInputText [id]="'service-title-' + i" formControlName="title"
+                     fluid placeholder="Enter service name" />
+              @if (service.get('title')?.invalid && service.get('title')?.touched) {
+                @if (service.get('title')?.hasError('required')) {
+                  <p-message severity="error" size="small" variant="simple">Service name is required.</p-message>
+                } @else if (service.get('title')?.hasError('minlength')) {
+                  <p-message severity="error" size="small" variant="simple">Service name must be at least 2 characters long.</p-message>
+                }
+              }
+            </div>
+
+            <!-- Permissions Section -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-medium">Permissions</span>
+                <p-button label="Add Permission" icon="pi pi-plus" severity="info" size="small" [outlined]="true"
+                          (onClick)="addPermission(i)" type="button" />
+              </div>
+
+              <div formArrayName="permissions" class="space-y-3">
+                @for (permission of getPermissionsArray(i).controls; track $index; let j = $index) {
+                  <div [formGroupName]="j" class="p-4 border border-gray-200 rounded-lg bg-gray-50">
+                    <div class="flex items-start justify-between mb-3">
+                      <h6 class="m-0 text-sm font-medium">Permission {{ j + 1 }}</h6>
+                      <p-button icon="pi pi-trash" severity="danger" size="small" [text]="true"
+                                (onClick)="removePermission(i, j)" type="button" />
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <!-- Permission Name -->
+                      <div>
+                        <label [for]="'permission-name-' + i + '-' + j" class="block text-sm font-medium mb-1">Name</label>
+                        <input type="text" pInputText [id]="'permission-name-' + i + '-' + j" formControlName="name"
+                               fluid placeholder="e.g., Read Users" />
+                        @if (permission.get('name')?.invalid && permission.get('name')?.touched) {
+                          <p-message severity="error" size="small" variant="simple">Permission name is required.</p-message>
+                        }
+                      </div>
+
+                      <!-- Permission Value -->
+                      <div>
+                        <label [for]="'permission-value-' + i + '-' + j" class="block text-sm font-medium mb-1">Value</label>
+                        <input type="text" pInputText [id]="'permission-value-' + i + '-' + j" formControlName="value"
+                               fluid placeholder="e.g., users.read" />
+                        @if (permission.get('value')?.invalid && permission.get('value')?.touched) {
+                          <p-message severity="error" size="small" variant="simple">Permission value is required.</p-message>
+                        }
+                      </div>
+
+                      <!-- API Endpoint -->
+                      <div>
+                        <label [for]="'permission-endpoint-' + i + '-' + j" class="block text-sm font-medium mb-1">API Endpoint</label>
+                        <input type="text" pInputText [id]="'permission-endpoint-' + i + '-' + j" formControlName="apiEndpoint"
+                               fluid placeholder="e.g., /api/v1/users" />
+                        @if (permission.get('apiEndpoint')?.invalid && permission.get('apiEndpoint')?.touched) {
+                          <p-message severity="error" size="small" variant="simple">API endpoint is required.</p-message>
+                        }
+                      </div>
+
+                      <!-- HTTP Verb -->
+                      <div>
+                        <label [for]="'permission-verb-' + i + '-' + j" class="block text-sm font-medium mb-1">HTTP Method</label>
+                        <p-select [id]="'permission-verb-' + i + '-' + j" formControlName="httpVerb"
+                                  [options]="httpVerbOptions" optionLabel="label" optionValue="value"
+                                  placeholder="Select HTTP method" fluid />
+                        @if (permission.get('httpVerb')?.invalid && permission.get('httpVerb')?.touched) {
+                          <p-message severity="error" size="small" variant="simple">HTTP method is required.</p-message>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                } @empty {
+                  <div class="text-center text-gray-500 py-4">
+                    <p>No permissions added yet.</p>
+                    <p class="text-sm">Click "Add Permission" to create the first permission for this service.</p>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </p-card>
+      } @empty {
+        <div class="text-center text-gray-500 py-8 border-2 border-dashed border-gray-200 rounded-lg">
+          <i class="pi pi-database text-4xl mb-4 block text-gray-400"></i>
+          <p class="mb-2">No services added yet.</p>
+          <p class="text-sm mb-4">Add services to define the functionality of your application.</p>
+          <p-button label="Add First Service" icon="pi pi-plus" severity="secondary" 
+                    (onClick)="addService()" type="button" />
+        </div>
+      }
+    </div>
+  </div>
+
+  <p-divider />
+
+  <!-- Action Buttons -->
+  <div class="flex items-center justify-end mt-4 gap-4">
+    <p-button label="Cancel" icon="pi pi-times" text pRipple (onClick)="onCancelCreateUpdateApplication()"
+              [disabled]="selector.loading()" type="button" />
+    <p-button label="Save Application" icon="pi pi-check" pRipple [loading]="selector.loading()"
+              type="submit" />
+  </div>
+</form>

@@ -1,0 +1,71 @@
+@if (form) {
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+    @if (selector.error()) {
+      <p-message severity="error" size="small" variant="simple">
+        {{ selector.error() }}
+      </p-message>
+    }
+
+    <div>
+      <label class="block text-900 font-medium mb-2" for="subscriptionPlanId">Subscription Plan*</label>
+      <p-select
+        formControlName="subscriptionPlanId"
+        [options]="selector.subscriptionPlans()"
+        optionLabel="name"
+        optionValue="id"
+        inputId="subscriptionPlanId"
+        placeholder="Select a plan"
+        [disabled]="selector.loading()"
+        fluid
+      >
+        <ng-template pTemplate="item" let-option>
+          <div class="flex flex-col">
+            <span>{{ option.name }}</span>
+            @if (option.description) {
+              <small class="text-500">{{ option.description }}</small>
+            }
+          </div>
+        </ng-template>
+      </p-select>
+      @if (form.get('subscriptionPlanId')?.invalid && form.get('subscriptionPlanId')?.touched) {
+        <p-message severity="error" size="small" variant="simple">Subscription plan is required.</p-message>
+      }
+    </div>
+
+    <div class="flex flex-row gap-x-4">
+      <div class="flex-1">
+        <label class="block text-900 font-medium mb-2" for="startsAt">Starts At</label>
+        <input pInputText type="date" class="w-full" formControlName="startsAt" id="startsAt" />
+      </div>
+      <div class="flex-1">
+        <label class="block text-900 font-medium mb-2" for="expiresAt">Expires At</label>
+        <input pInputText type="date" class="w-full" formControlName="expiresAt" id="expiresAt" />
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-900 font-medium mb-2" for="maxSeats">Max Seats</label>
+      <input pInputText type="number" class="w-full" formControlName="maxSeats" id="maxSeats" placeholder="Leave empty for unlimited" />
+      @if (form.get('maxSeats')?.invalid && form.get('maxSeats')?.touched) {
+        <p-message severity="error" size="small" variant="simple">Max seats must be at least 1.</p-message>
+      }
+    </div>
+
+    <div class="flex flex-row justify-end-safe gap-2 mt-2">
+      <p-button
+        type="button"
+        label="Cancel"
+        severity="secondary"
+        [outlined]="true"
+        (onClick)="onCancel()"
+      />
+      <p-button
+        type="submit"
+        label="Save"
+        [loading]="selector.loading()"
+        [disabled]="form.invalid"
+      />
+    </div>
+  </form>
+}
+

@@ -1,0 +1,9 @@
+# Development-only values in appsettings.Development.json; other environments supply their own.
+AliArshadPro.ApplicationManager.ApiGateway/appsettings.Development.json:generic-api-key:13
+AliArshadPro.ApplicationManager.ApiGateway/appsettings.Development.json:generic-api-key:14
+AliArshadPro.ApplicationManager.ApiGateway/appsettings.Development.json:generic-api-key:17
+Api/Presentation/AliArshadPro.ApplicationManager.Api/appsettings.Development.json:generic-api-key:55
+Api/Presentation/AliArshadPro.ApplicationManager.Api/appsettings.Development.json:generic-api-key:56
+Api/Presentation/AliArshadPro.ApplicationManager.Api/appsettings.Development.json:generic-api-key:59
+Api/Workers/AliArshadPro.ApplicationManager.MigrationService/appsettings.Development.json:generic-api-key:9
+Api/Workers/AliArshadPro.ApplicationManager.MigrationService/appsettings.Development.json:generic-api-key:12

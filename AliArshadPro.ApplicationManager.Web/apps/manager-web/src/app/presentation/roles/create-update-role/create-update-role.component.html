@@ -1,0 +1,42 @@
+@if (createUpdateRoleForm) {
+  <form [formGroup]="createUpdateRoleForm" (ngSubmit)="onSubmitCreateUpdateRole()" class="flex flex-col gap-4 divide-y">
+    @if (selector.error()) {
+      <div class="p-error mb-4">{{ selector.error() }}</div>
+    }
+
+    @if (selector.selectedRole()) {
+      <input type="hidden" formControlName="id" />
+    }
+    <div>
+      <label for="name" class="block font-bold mb-3">Role Name</label>
+      <input type="text" pInputText id="name" formControlName="name"
+             fluid class="mb-3" />
+      @if (createUpdateRoleForm.get('name')?.invalid && createUpdateRoleForm.get('name')?.touched) {
+        @if (createUpdateRoleForm.get('name')?.hasError('required')) {
+          <p-message severity="error" size="small" variant="simple">Role name is required.</p-message>
+        } @else if (createUpdateRoleForm.get('name')?.hasError('minlength')) {
+          <p-message severity="error" size="small" variant="simple">Role name must be at least 3 characters
+            long.
+          </p-message>
+        } @else if (createUpdateRoleForm.get('name')?.hasError('pattern')) {
+          <p-message severity="error" size="small" variant="simple">Role name can only contain letters, numbers,
+            and spaces.
+          </p-message>
+        }
+      }
+    </div>
+    <app-permission-checkbox-selector
+      [control]="permissionIdsControl"
+      label="Permissions"
+      [disabled]="selector.loading()"
+      [showValidationErrors]="true" styleClass="mb-2">
+    </app-permission-checkbox-selector>
+
+    <div class="flex items-center justify-end mt-2 gap-8">
+      <p-button label="Cancel" icon="pi pi-times" text pRipple (onClick)="onCancelCreateUpdateRole()"
+                [disabled]="selector.loading()" />
+      <p-button label="Save" icon="pi pi-check" pRipple [loading]="selector.loading()"
+                (onClick)="onSubmitCreateUpdateRole()" />
+    </div>
+  </form>
+}

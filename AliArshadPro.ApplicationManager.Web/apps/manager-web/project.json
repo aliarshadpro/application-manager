@@ -1,0 +1,99 @@
+{
+  "name": "manager-web",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/manager-web/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/manager-web",
+        "index": "apps/manager-web/src/index.html",
+        "browser": "apps/manager-web/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/manager-web/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/manager-web/public"
+          }
+        ],
+        "styles": ["apps/manager-web/src/styles.scss"],
+        "scripts": [],
+        "server": "apps/manager-web/src/main.server.ts",
+        "ssr": {
+          "entry": "apps/manager-web/src/server.ts"
+        },
+        "outputMode": "server",
+        "plugins": ["apps/manager-web/plugins/env-var-plugin.js"]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "1mb",
+              "maximumError": "2mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@nx/angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "manager-web:build:production"
+        },
+        "development": {
+          "buildTarget": "manager-web:build:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {}
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "buildTarget": "manager-web:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/vitest:test",
+      "outputs": ["{options.reportsDirectory}"],
+      "options": {
+        "reportsDirectory": "{projectRoot}/../../coverage/apps/manager-web"
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "manager-web:build",
+        "port": 4200,
+        "staticFilePath": "dist/apps/manager-web/browser",
+        "spa": true
+      }
+    }
+  }
+}

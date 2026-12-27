@@ -1,0 +1,79 @@
+<p-toolbar class="mb-6">
+  <ng-template #start>
+    <ng-container *appHasPermission="'Permissions.ApplicationRole.Create'">
+      <p-button pRipple label="New" icon="pi pi-plus" severity="secondary" class="mr-2"
+                (onClick)="openNewRoleDialog()" />
+    </ng-container>
+  </ng-template>
+</p-toolbar>
+
+<p-table
+  #rolesDt
+  [value]="roles()"
+  [first]="currentPageNumber()"
+  [rows]="currentPageSize()"
+  [columns]="columns"
+  [totalRecords]="totalRecords()"
+  [paginator]="true"
+  [globalFilterFields]="globalFilterFields"
+  [tableStyle]="{ 'min-width': '75rem' }"
+  [rowHover]="true"
+  dataKey="id"
+  currentPageReportTemplate="Showing {first} to {last} of {totalRecords} roles"
+  [showCurrentPageReport]="true"
+  [rowsPerPageOptions]="[10, 20, 30, 50, 100]"
+  [loading]="selectors.loading()"
+  (onPage)="pageChange($event)"
+>
+  <ng-template #caption>
+    <div class="flex items-center justify-between">
+      <h5 class="m-0">Manage Roles</h5>
+      <p-iconfield>
+        <p-inputicon class="pi pi-search" />
+        <input pInputText type="text" (input)="onGlobalFilter(rolesDt, $event)" placeholder="Search..." />
+      </p-iconfield>
+    </div>
+  </ng-template>
+  <ng-template #header let-columns>
+    <tr>
+      <th scope="row" style="min-width:16rem">#</th>
+      @for (col of columns; track col.name) {
+        @if (col.isSortable) {
+          <th id="{{col.name}}" pSortableColumn="{{col.field}}" style="min-width:16rem">
+            {{ col.header }}
+            <p-sortIcon field="{{col.field}}" />
+          </th>
+        } @else {
+          <th id="{{col.name}}" style="min-width:16rem">{{ col.header }}</th>
+        }
+
+      }
+      <th scope="row" style="min-width: 12rem"></th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-rowData let-columns="columns" let-rowIndex="rowIndex">
+    <tr>
+      <td>{{ rowIndex + 1 }}</td>
+      <td>
+        <p-button label="{{ rowData['name'] }}" variant="text" />
+      </td>
+      <td>
+        <p-tag [severity]="rowData.isActive | statusSeverity"
+               value="{{ rowData['isActive'] | isActive }}" />
+      </td>
+      <td>
+        <ng-container *appHasPermission="'Permissions.ApplicationRole.Edit'">
+          <p-button icon="pi pi-pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editRole(rowData)" />
+        </ng-container>
+        <ng-container *appHasPermission="'Permissions.ApplicationRole.Delete'">
+          <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true"
+                    (click)="deleteRole(rowData)" />
+        </ng-container>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-toast key="rolesToast" [autoZIndex]="true" />
+
+<p-confirmdialog [style]="{ width: '450px' }" />

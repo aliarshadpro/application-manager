@@ -1,0 +1,162 @@
+@if (createUpdateSubscriptionForm) {
+
+  <form [formGroup]="createUpdateSubscriptionForm" (ngSubmit)="onSubmitCreateUpdateSubscription()"
+        class="flex flex-col gap-6">
+    @if (selector.error()) {
+      <div class="p-error mb-4">{{ selector.error() }}</div>
+    }
+
+    @if (selector.selectedSubscription()) {
+      <input type="hidden" formControlName="id" />
+    }
+    <div>
+      <label for="title" class="block font-bold mb-3">Plan Name</label>
+      <input type="text" pInputText id="title" formControlName="title"
+             fluid class="mb-3" placeholder="Enter subscription plan name" />
+      @if (createUpdateSubscriptionForm.get('title')?.invalid && createUpdateSubscriptionForm.get('title')?.touched) {
+        @if (createUpdateSubscriptionForm.get('title')?.errors?.['required']) {
+          <p-message severity="error" size="small" variant="simple">Plan name is required.</p-message>
+        } @else if (createUpdateSubscriptionForm.get('title')?.errors?.['minlength']) {
+          <p-message severity="error" size="small" variant="simple">Plan name must be at least 3 characters long.
+          </p-message>
+        } @else if (createUpdateSubscriptionForm.get('title')?.errors?.['pattern']) {
+          <p-message severity="error" size="small" variant="simple">Plan name can only contain letters, numbers, and
+            spaces.
+          </p-message>
+        }
+      }
+    </div>
+
+
+    <div>
+      <span class="block font-bold mb-3" id="services-label">Services by Application</span>
+      <div class="border border-gray-300 rounded-lg max-h-96 overflow-y-auto">
+        @if (selector.groupedServices() && selector.groupedServices().length > 0) {
+          @for (app of selector.groupedServices(); track app.applicationId) {
+            <div class="border-b border-gray-200 last:border-b-0">
+              <!-- Application Header -->
+              <div class="bg-gray-50 p-3 border-b border-gray-200 flex items-center justify-between">
+                <div class="flex items-center">
+                  <div class="font-semibold text-gray-800">{{ app.applicationName }}</div>
+                  <div class="ml-2 text-xs text-gray-500 flex items-center">
+                    <i class="pi pi-circle-fill mr-1"
+                       [class.text-green-500]="app.applicationIsActive"
+                       [class.text-gray-400]="!app.applicationIsActive"></i>
+                    {{ app.applicationIsActive ? 'Active' : 'Inactive' }}
+                  </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                  @if (getSelectedServicesForApp(app.applicationId).length > 0) {
+                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">
+                      {{ getSelectedServicesForApp(app.applicationId).length }} selected
+                    </span>
+                  }
+                  <button type="button"
+                          class="text-xs text-blue-600 hover:text-blue-800 underline"
+                          (click)="toggleAllServicesForApp(app.applicationId)"
+                          [disabled]="!getServicesForApp(app.applicationId).length">
+                    {{ getSelectedServicesForApp(app.applicationId).length === getServicesForApp(app.applicationId).length ? 'Deselect All' : 'Select All' }}
+                  </button>
+                </div>
+              </div>
+
+              <!-- Services List -->
+              <div class="bg-white">
+                @if (getServicesForApp(app.applicationId).length > 0) {
+                  @for (service of getServicesForApp(app.applicationId); track service.id) {
+                    <div
+                      class="flex items-center p-3 border-b border-gray-100 hover:bg-gray-50 cursor-pointer last:border-b-0"
+                      [class.bg-green-50]="selectedServiceIds.includes(service.id)"
+                      [class.border-l-4]="selectedServiceIds.includes(service.id)"
+                      [class.border-l-green-500]="selectedServiceIds.includes(service.id)"
+                      role="option"
+                      [attr.aria-selected]="selectedServiceIds.includes(service.id)"
+                      [attr.aria-labelledby]="'services-label'"
+                      tabindex="0"
+                      (click)="onServiceToggle(service.id)"
+                      (keydown.enter)="onServiceToggle(service.id)"
+                      (keydown.space)="onServiceToggle(service.id)">
+                      <div class="flex-1 grid grid-cols-2 gap-4">
+                        <div class="pl-4"> <!-- Indent to show it's under an application -->
+                          <div class="font-medium text-gray-900">{{ service.name }}</div>
+                          <div class="text-sm text-gray-500">ID: {{ service.id }}</div>
+                          <div class="text-xs text-gray-400 flex items-center">
+                            <i class="pi pi-circle-fill mr-1"
+                               [class.text-green-500]="service.isActive"
+                               [class.text-gray-400]="!service.isActive"></i>
+                            {{ service.isActive ? 'Active' : 'Inactive' }}
+                          </div>
+                        </div>
+                        <div class="text-right">
+                          <div class="text-sm text-gray-600">Created: {{ service.createdDate | date:'short' }}</div>
+                          <div class="text-xs text-gray-500">Permissions: {{ service.permissionsCount }}</div>
+                          <div class="text-xs text-gray-500">Plans: {{ service.subscriptionPlansCount }}</div>
+                        </div>
+                      </div>
+                      @if (selectedServiceIds.includes(service.id)) {
+                        <i class="pi pi-check text-green-500 ml-3"></i>
+                      } @else {
+                        <i class="pi pi-plus text-gray-400 ml-3"></i>
+                      }
+                    </div>
+                  }
+                } @else {
+                  <div class="p-4 text-center text-gray-500 text-sm">
+                    @if (selector.lookupLoading()) {
+                      <i class="pi pi-spin pi-spinner mr-2"></i>Loading services for {{ app.applicationName }}...
+                    } @else {
+                      No services available for {{ app.applicationName }}
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        } @else {
+          <div class="text-center text-gray-500 py-8">
+            @if (selector.lookupLoading()) {
+              <i class="pi pi-spin pi-spinner mr-2"></i>Loading applications and services...
+            } @else {
+              No applications available
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Selected Services Summary -->
+      @if (selectedServiceIds.length > 0) {
+        <div class="mt-3 p-3 bg-green-50 border border-green-200 rounded-lg">
+          <div class="flex items-center justify-between">
+            <div class="text-sm text-green-800">
+              <i class="pi pi-check-circle text-green-600 mr-2"></i>
+              {{ selectedServiceIds.length }} service{{ selectedServiceIds.length > 1 ? 's' : '' }} selected
+            </div>
+            <button type="button"
+                    class="text-xs text-green-700 hover:text-green-900 underline"
+                    (click)="clearAllServices()">
+              Clear All
+            </button>
+          </div>
+          <div class="mt-2 text-xs text-green-700">
+            Selected from: {{ getSelectedApplicationsCount() }}
+            application{{ getSelectedApplicationsCount() > 1 ? 's' : '' }}
+          </div>
+        </div>
+      }
+
+      <!-- Validation Error -->
+      @if (createUpdateSubscriptionForm.get('serviceIds')?.invalid && createUpdateSubscriptionForm.get('serviceIds')?.touched) {
+        @if (createUpdateSubscriptionForm.get('serviceIds')?.errors?.['required']) {
+          <p-message severity="error" size="small" variant="simple">At least one service must be selected.</p-message>
+        }
+      }
+    </div>
+
+    <div class="flex items-center justify-end mt-2 gap-8">
+      <p-button label="Cancel" icon="pi pi-times" text pRipple (onClick)="onCancelCreateUpdateSubscription()"
+                [disabled]="selector.loading()" />
+      <p-button label="Save" icon="pi pi-check" pRipple [loading]="selector.loading()"
+                (onClick)="onSubmitCreateUpdateSubscription()" />
+    </div>
+  </form>
+}

@@ -1,0 +1,317 @@
+@if (createUpdateUserForm) {
+  <form (ngSubmit)="onSubmitCreateUpdateUser()" [formGroup]="createUpdateUserForm">
+    <p-stepper [value]="1" #createUserStepper>
+      <p-step-list>
+        <p-step [value]="1">Basic Information</p-step>
+        <p-step [value]="2">Assign Roles</p-step>
+        <p-step [value]="3">Additional Permissions</p-step>
+      </p-step-list>
+      <p-step-panels>
+        <p-step-panel [value]="1">
+          <ng-template #content let-activateCallback="activateCallback">
+            <div class="flex flex-col gap-4">
+              <!-- Basic Information -->
+              <div>
+                <h6 class="text-lg font-semibold mb-3">Basic Information</h6>
+              </div>
+
+              <div class="flex flex-row gap-x-4">
+                <div class="flex-1">
+                  <label class="block text-900 font-medium mb-2" for="firstName">First Name</label>
+                  <input
+                    [class.ng-invalid]="createUpdateUserForm.get('firstName')?.invalid && createUpdateUserForm.get('firstName')?.touched"
+                    class="w-full"
+                    formControlName="firstName"
+                    id="firstName"
+                    pInputText
+                    placeholder="Enter first name"
+                  />
+                  @if (createUpdateUserForm.get('firstName')?.invalid && createUpdateUserForm.get('firstName')?.touched && createUpdateUserForm.get('firstName')?.errors) {
+                    <p-message severity="error" size="small" styleClass="mt-1" variant="simple">
+                      @if (createUpdateUserForm.get('firstName')?.errors?.['required']) {
+                        First name is required
+                      } @else if (createUpdateUserForm.get('firstName')?.errors?.['minlength']) {
+                        First name must be at least 2 characters
+                      } @else if (createUpdateUserForm.get('firstName')?.errors?.['pattern']) {
+                        First name can only contain letters and spaces
+                      }
+                    </p-message>
+                  }
+                </div>
+
+                <div class="flex-1">
+                  <label class="block text-900 font-medium mb-2" for="lastName">Last Name</label>
+                  <input
+                    [class.ng-invalid]="createUpdateUserForm.get('lastName')?.invalid && createUpdateUserForm.get('lastName')?.touched"
+                    class="w-full"
+                    formControlName="lastName"
+                    id="lastName"
+                    pInputText
+                    placeholder="Enter last name"
+                  />
+                  @if (createUpdateUserForm.get('lastName')?.invalid && createUpdateUserForm.get('lastName')?.touched && createUpdateUserForm.get('lastName')?.errors) {
+                    <p-message severity="error" size="small" styleClass="mt-1" variant="simple">
+                      @if (createUpdateUserForm.get('lastName')?.errors?.['required']) {
+                        Last name is required
+                      } @else if (createUpdateUserForm.get('lastName')?.errors?.['minlength']) {
+                        Last name must be at least 2 characters
+                      } @else if (createUpdateUserForm.get('lastName')?.errors?.['pattern']) {
+                        Last name can only contain letters and spaces
+                      }
+                    </p-message>
+                  }
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-900 font-medium mb-2" for="displayName">Display Name*</label>
+                <input
+                  [class.ng-invalid]="createUpdateUserForm.get('displayName')?.invalid && createUpdateUserForm.get('displayName')?.touched"
+                  class="w-full"
+                  formControlName="displayName"
+                  id="displayName"
+                  pInputText
+                  placeholder="Enter display/full name"
+                />
+                @if (createUpdateUserForm.get('displayName')?.invalid && createUpdateUserForm.get('displayName')?.touched && createUpdateUserForm.get('displayName')?.errors) {
+                  <p-message severity="error" size="small" styleClass="mt-1" variant="simple">
+                    @if (createUpdateUserForm.get('displayName')?.errors?.['required']) {
+                      Last name is required
+                    } @else if (createUpdateUserForm.get('displayName')?.errors?.['minlength']) {
+                      Last name must be at least 2 characters
+                    } @else if (createUpdateUserForm.get('displayName')?.errors?.['pattern']) {
+                      Last name can only contain letters and spaces
+                    }
+                  </p-message>
+                }
+              </div>
+
+              <div>
+                <label class="block text-900 font-medium mb-2" for="email">Email*</label>
+                <input
+                  [class.ng-invalid]="createUpdateUserForm.get('email')?.invalid && createUpdateUserForm.get('email')?.touched"
+                  class="w-full"
+                  formControlName="email"
+                  id="email"
+                  pInputText
+                  placeholder="Enter email address"
+                />
+                @if (createUpdateUserForm.get('email')?.invalid && createUpdateUserForm.get('email')?.touched && createUpdateUserForm.get('email')?.errors) {
+                  <p-message severity="error" size="small" styleClass="mt-1" variant="simple">
+                    @if (createUpdateUserForm.get('email')?.errors?.['required']) {
+                      Email is required
+                    } @else if (createUpdateUserForm.get('email')?.errors?.['email']) {
+                      Please enter a valid email address
+                    }
+                  </p-message>
+                }
+              </div>
+
+              <div>
+                <label class="block text-900 font-medium mb-2" for="userName">Username*</label>
+                <input
+                  [class.ng-invalid]="createUpdateUserForm.get('userName')?.invalid && createUpdateUserForm.get('userName')?.touched"
+                  class="w-full"
+                  formControlName="userName"
+                  id="userName"
+                  pInputText
+                  placeholder="Enter username"
+                />
+                @if (createUpdateUserForm.get('userName')?.invalid && createUpdateUserForm.get('userName')?.touched && createUpdateUserForm.get('userName')?.errors) {
+                  <p-message severity="error" size="small" styleClass="mt-1" variant="simple">
+                    @if (createUpdateUserForm.get('userName')?.errors?.['required']) {
+                      Username is required
+                    } @else if (createUpdateUserForm.get('userName')?.errors?.['minlength']) {
+                      Username must be at least 3 characters
+                    } @else if (createUpdateUserForm.get('userName')?.errors?.['pattern']) {
+                      Username can only contain letters, numbers, underscores, and hyphens
+                    }
+                  </p-message>
+                }
+              </div>
+
+              @if (!selector.selectedUser()) {
+                <div>
+                  <label class="block text-900 font-medium mb-2" for="password">Password*</label>
+                  <p-password
+                    [feedback]="false"
+                    [invalid]="createUpdateUserForm.get('password')?.invalid && createUpdateUserForm.get('password')?.touched"
+                    [toggleMask]="true"
+                    fluid
+                    formControlName="password"
+                    id="password"
+                    placeholder="Enter Password"
+                  />
+                  @if (createUpdateUserForm.get('password')?.invalid && createUpdateUserForm.get('password')?.touched && createUpdateUserForm.get('password')?.errors) {
+                    <p-message severity="error" size="small" styleClass="mt-1" variant="simple">
+                      @if (createUpdateUserForm.get('password')?.errors?.['required']) {
+                        Password is required
+                      } @else if (createUpdateUserForm.get('password')?.errors?.['minlength']) {
+                        Password must be at least 6 characters
+                      }
+                    </p-message>
+                  }
+                </div>
+              }
+
+              <div>
+                <label class="block text-900 font-medium mb-2" for="phoneNumber">Phone Number</label>
+                <input
+                  class="w-full"
+                  formControlName="phoneNumber"
+                  id="phoneNumber"
+                  pInputText
+                  placeholder="Enter phone number"
+                />
+              </div>
+
+              <div>
+                <label class="block text-900 font-medium mb-2" for="tenantSubscriptionId">Tenant Subscription</label>
+                <p-select
+                  formControlName="tenantSubscriptionId"
+                  [options]="selector.tenantSubscriptions()"
+                  optionLabel="name"
+                  optionValue="id"
+                  inputId="tenantSubscriptionId"
+                  [showClear]="true"
+                  placeholder="Auto-assign available subscription"
+                  fluid
+                >
+                  <ng-template pTemplate="item" let-option>
+                    <div class="flex flex-col">
+                      <span>{{ option.name }}</span>
+                      @if (option.description) {
+                        <small class="text-500">{{ option.description }}</small>
+                      }
+                    </div>
+                  </ng-template>
+                </p-select>
+                <p-message severity="info" size="small" styleClass="mt-1" variant="simple">
+                  Leave empty to auto-assign the earliest available tenant subscription.
+                </p-message>
+              </div>
+
+              <!-- Account Settings -->
+              <div class="col-12">
+                <h6 class="text-lg font-semibold mb-3 mt-4">Account Settings</h6>
+              </div>
+
+              <div>
+                <div class="flex align-items-center gap-3 mb-3">
+                  <p-checkbox [binary]="true" formControlName="emailConfirmed" inputId="emailConfirmed" />
+                  <label class="text-900 font-medium" for="emailConfirmed">Email Confirmed</label>
+                </div>
+                <p-message severity="info" size="small" styleClass="mt-1" variant="simple">Whether the user's email
+                  address is confirmed
+                </p-message>
+              </div>
+
+              <div>
+                <div class="flex align-items-center gap-3 mb-3">
+                  <p-checkbox [binary]="true" formControlName="phoneNumberConfirmed" inputId="phoneConfirmed" />
+                  <label class="text-900 font-medium" for="phoneConfirmed">Phone Number Confirmed</label>
+                </div>
+                <p-message severity="info" size="small" styleClass="mt-1" variant="simple">Whether the user's phone
+                  number
+                  is confirmed
+                </p-message>
+              </div>
+
+              <div>
+                <div class="flex align-items-center gap-3 mb-3">
+                  <p-checkbox [binary]="true" formControlName="twoFactorEnabled" inputId="twoFactor" />
+                  <label class="text-900 font-medium" for="twoFactor">Two-Factor Authentication</label>
+                </div>
+                <p-message severity="info" size="small" styleClass="mt-1" variant="simple">Enable two-factor
+                  authentication for this user
+                </p-message>
+              </div>
+
+              <div>
+                <div class="flex align-items-center gap-3 mb-3">
+                  <p-checkbox [binary]="true" formControlName="lockoutEnabled" inputId="lockout" />
+                  <label class="text-900 font-medium" for="lockout">Lockout Enabled</label>
+                </div>
+                <p-message severity="info" size="small" styleClass="mt-1" variant="simple">Whether the user account can
+                  be
+                  locked out
+                </p-message>
+              </div>
+            </div>
+          </ng-template>
+        </p-step-panel>
+        <p-step-panel [value]="2">
+          <ng-template #content let-activateCallback="activateCallback">
+            <div>
+              <app-role-checkbox-selector
+                [control]="rolesIdControl"
+                [disabled]="selector.loading()"
+                [showValidationErrors]="true"
+                label="Assign Roles"
+                styleClass="mb-2">
+              </app-role-checkbox-selector>
+              <p-message severity="info" size="small" styleClass="mt-4" variant="simple">Select one or more roles for
+                this
+                user
+              </p-message>
+            </div>
+          </ng-template>
+        </p-step-panel>
+        <p-step-panel [value]="3">
+          <ng-template #content let-activateCallback="activateCallback">
+            <div>
+              <app-permission-checkbox-selector
+                [control]="permissionIdsControl"
+                [disabled]="selector.loading()"
+                [showValidationErrors]="true"
+                label="" styleClass="mb-2">
+              </app-permission-checkbox-selector>
+              <p-message severity="info" size="small" styleClass="mt-4" variant="simple">Select additional permissions
+                beyond role permissions
+              </p-message>
+            </div>
+          </ng-template>
+        </p-step-panel>
+      </p-step-panels>
+    </p-stepper>
+
+    <!-- Form Actions -->
+    <div class="flex flex-row justify-end-safe gap-2 mt-4">
+      @if (createUserStepper.isStepActive(3)) {
+        <p-button
+          [severity]="'success'"
+          [disabled]="createUpdateUserForm.invalid"
+          [loading]="selector.loading()"
+          label="Save"
+          type="submit"
+        />
+      } @else {
+        @if (!createUserStepper.isStepActive(1)) {
+          <p-button
+            [disabled]="createUpdateUserForm.invalid"
+            [loading]="selector.loading()"
+            label="Back"
+            severity="secondary"
+            type="button"
+            (onClick)="createUserStepper.updateValue((createUserStepper.value() ?? 0) - 1)"
+          />
+        }
+        <p-button
+          [disabled]="createUpdateUserForm.invalid"
+          [loading]="selector.loading()"
+          label="Next"
+          severity="secondary"
+          type="button"
+          (onClick)="createUserStepper.updateValue((createUserStepper.value() ?? 0) + 1)"
+        />
+      }
+      <p-button
+        (onClick)="onCancelCreateUpdateUser()"
+        [outlined]="true"
+        label="Cancel"
+        severity="danger"
+        type="button"
+      />
+    </div>
+  </form>
+}

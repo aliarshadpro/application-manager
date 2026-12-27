@@ -1,0 +1,31 @@
+<form [formGroup]="createUpdateClusterForm()!" (ngSubmit)="onSubmit()" class="p-fluid p-formgrid p-grid">
+  <div class="p-field p-col-12 p-md-6">
+    <label for="name">Name</label>
+    <input id="name" type="text" pInputText formControlName="name" required />
+  </div>
+
+  <div class="p-field p-col-12 p-md-6">
+    <label for="destinationAddress">Destination Address</label>
+    <input id="destinationAddress" type="text" pInputText formControlName="destinationAddress" required />
+  </div>
+
+  <div class="p-field p-col-12 p-md-6">
+    <label for="swaggerPrefixPath">Swagger Prefix Path</label>
+    <input id="swaggerPrefixPath" type="text" pInputText formControlName="swaggerPrefixPath" />
+  </div>
+
+  <div class="p-field p-col-12 p-md-6">
+    <label for="swaggerMetadataPath">Swagger Metadata Path</label>
+    <input id="swaggerMetadataPath" type="text" pInputText formControlName="swaggerMetadataPath" />
+  </div>
+
+  <div class="p-field-checkbox p-col-12">
+    <p-checkbox formControlName="exposeSwagger" [binary]="true" inputId="exposeSwagger"></p-checkbox>
+    <label for="exposeSwagger" class="ml-2">Expose Swagger</label>
+  </div>
+
+  <div class="p-col-12 p-d-flex p-jc-end">
+    <button pButton type="button" class="p-button-secondary mr-2" (click)="onCancel()">Cancel</button>
+    <button pButton type="submit" [disabled]="!createUpdateClusterForm()?.valid">Save</button>
+  </div>
+</form>

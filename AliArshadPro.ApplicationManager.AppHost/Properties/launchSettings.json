@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "https": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "applicationUrl": "https://AliArshadPro.ApplicationAliArshadPro.dev.localhost:17298;http://AliArshadPro.ApplicationAliArshadPro.dev.localhost:15271",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DOTNET_ENVIRONMENT": "Development",
+        "DOTNET_DASHBOARD_OTLP_ENDPOINT_URL": "https://localhost:21125",
+        "DOTNET_RESOURCE_SERVICE_ENDPOINT_URL": "https://localhost:22053"
+      }
+    },
+    "http": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "applicationUrl": "http://AliArshadPro.ApplicationAliArshadPro.dev.localhost:15271",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DOTNET_ENVIRONMENT": "Development",
+        "DOTNET_DASHBOARD_OTLP_ENDPOINT_URL": "http://localhost:19015",
+        "DOTNET_RESOURCE_SERVICE_ENDPOINT_URL": "http://localhost:20007"
+      }
+    },
+    "generate-manifest": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "dotnetRunMessages": true,
+      "commandLineArgs": "publish --output-format manifest --output-path aspire-manifest.json"
+    }
+  }
+}

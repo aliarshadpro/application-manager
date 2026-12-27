@@ -1,0 +1,89 @@
+<p-toolbar class="mb-6">
+  <ng-template #start>
+    <ng-container *appHasPermission="'Permissions.Application.Create'">
+      <p-button pRipple label="New" icon="pi pi-plus" severity="secondary" class="mr-2"
+                (onClick)="createApplication()" />
+    </ng-container>
+  </ng-template>
+</p-toolbar>
+
+<p-table
+  #applicationsDt
+  [value]="applications()"
+  [first]="first()"
+  [rows]="rows()"
+  [totalRecords]="totalRecords()"
+  [paginator]="true"
+  [globalFilterFields]="['title']"
+  [tableStyle]="{ 'min-width': '75rem' }"
+  [rowHover]="true"
+  dataKey="id"
+  currentPageReportTemplate="Showing {first} to {last} of {totalRecords} applications"
+  [showCurrentPageReport]="true"
+  [rowsPerPageOptions]="[10, 20, 30, 50, 100]"
+  [loading]="selectors.loading()"
+  (onPage)="onPageChange($event)"
+  (onSort)="onSort($event)"
+  (onFilter)="onFilter($event)"
+>
+  <ng-template #caption>
+    <div class="flex items-center justify-between">
+      <h5 class="m-0">Manage Applications</h5>
+      <p-iconfield>
+        <p-inputicon class="pi pi-search" />
+        <input pInputText type="text" [value]="globalFilterValue()" (input)="onGlobalFilter($event)" placeholder="Search..." />
+      </p-iconfield>
+    </div>
+  </ng-template>
+  <ng-template #header>
+    <tr>
+      <th scope="row" style="min-width:8rem">#</th>
+      <th pSortableColumn="title" style="min-width:20rem">
+        Title
+        <p-sortIcon field="title" />
+      </th>
+      <th style="min-width:16rem">Services Count</th>
+      <th pSortableColumn="isActive" style="min-width:12rem">
+        Status
+        <p-sortIcon field="isActive" />
+      </th>
+      <th pSortableColumn="createdDate" style="min-width:16rem">
+        Created Date
+        <p-sortIcon field="createdDate" />
+      </th>
+      <th scope="row" style="min-width: 12rem">Actions</th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-rowData let-rowIndex="rowIndex">
+    <tr>
+      <td>{{ first() + rowIndex + 1 }}</td>
+      <td>
+        <p-button [label]="rowData.title" variant="text" />
+      </td>
+      <td>
+        <p-tag [value]="rowData.services?.length + ' services'" severity="info" />
+      </td>
+      <td>
+        <p-tag [severity]="rowData.isActive | statusSeverity"
+               [value]="rowData.isActive | isActive" />
+      </td>
+      <td>
+        {{ rowData.createdDate | date:'short' }}
+      </td>
+      <td>
+        <ng-container *appHasPermission="'Permissions.Application.Edit'">
+          <p-button icon="pi pi-pencil" class="mr-2" [rounded]="true" [outlined]="true" 
+                    (click)="editApplication(rowData)" pTooltip="Edit Application" />
+        </ng-container>
+        <ng-container *appHasPermission="'Permissions.Application.Delete'">
+          <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true"
+                    (click)="deleteApplication(rowData)" pTooltip="Delete Application" />
+        </ng-container>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-toast key="applicationsToast" [autoZIndex]="true" />
+
+<p-confirmdialog [style]="{ width: '450px' }" />

@@ -1,0 +1,37 @@
+<Solution>
+  <Folder Name="/Api/" />
+  <Folder Name="/Api/Common/">
+    <Project Path="Api/Common/AliArshadPro.ApplicationManager.Common/AliArshadPro.ApplicationManager.Common.csproj" />
+  </Folder>
+  <Folder Name="/Api/Core/">
+    <Project Path="Api/Core/AliArshadPro.ApplicationManager.Application/AliArshadPro.ApplicationManager.Application.csproj" />
+    <Project Path="Api/Core/AliArshadPro.ApplicationManager.Domain/AliArshadPro.ApplicationManager.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Api/Infrastructure/">
+    <Project Path="Api/Infrastructure/AliArshadPro.ApplicationManager.EmailIntegration/AliArshadPro.ApplicationManager.EmailIntegration.csproj" />
+    <Project Path="Api/Infrastructure/AliArshadPro.ApplicationManager.Identity/AliArshadPro.ApplicationManager.Identity.csproj" />
+    <Project Path="Api/Infrastructure/AliArshadPro.ApplicationManager.Persistence/AliArshadPro.ApplicationManager.Persistence.csproj" />
+    <Project Path="Api/Infrastructure/AliArshadPro.ApplicationManager.SmsGatewayIntegration/AliArshadPro.ApplicationManager.SmsGatewayIntegration.csproj" />
+  </Folder>
+  <Folder Name="/Api/Presentation/">
+    <Project Path="Api/Presentation/AliArshadPro.ApplicationManager.Api/AliArshadPro.ApplicationManager.Api.csproj" />
+  </Folder>
+  <Folder Name="/Api/Tests/">
+    <Project Path="Api/Tests/AliArshadPro.ApplicationManager.Api.IntegrationTests/AliArshadPro.ApplicationManager.Api.IntegrationTests.csproj" />
+    <Project Path="Api/Tests/AliArshadPro.ApplicationManager.ApiGateway.IntegrationTests/AliArshadPro.ApplicationManager.ApiGateway.IntegrationTests.csproj" />
+    <Project Path="Api/Tests/AliArshadPro.ApplicationManager.Application.IntegrationTests/AliArshadPro.ApplicationManager.Application.IntegrationTests.csproj" />
+    <Project Path="Api/Tests/AliArshadPro.ApplicationManager.Application.UnitTests/AliArshadPro.ApplicationManager.Application.UnitTests.csproj" />
+    <Project Path="Api/Tests/AliArshadPro.ApplicationManager.Common.UnitTests/AliArshadPro.ApplicationManager.Common.UnitTests.csproj" />
+    <Project Path="Api/Tests/AliArshadPro.ApplicationManager.Domain.UnitTests/AliArshadPro.ApplicationManager.Domain.UnitTests.csproj" />
+    <Project Path="Api/Tests/AliArshadPro.ApplicationManager.Identity.UnitTests/AliArshadPro.ApplicationManager.Identity.UnitTests.csproj" />
+    <Project Path="Api/Tests/AliArshadPro.ApplicationManager.Persistence.IntegrationTests/AliArshadPro.ApplicationManager.Persistence.IntegrationTests.csproj" />
+    <Project Path="Api/Tests/AliArshadPro.ApplicationManager.Testing/AliArshadPro.ApplicationManager.Testing.csproj" />
+  </Folder>
+  <Folder Name="/Api/Workers/">
+    <Project Path="Api/Workers/AliArshadPro.ApplicationManager.MigrationService/AliArshadPro.ApplicationManager.MigrationService.csproj" />
+  </Folder>
+  <Project Path="AliArshadPro.ApplicationManager.Blazor/AliArshadPro.ApplicationManager.Blazor.csproj" />
+  <Project Path="AliArshadPro.ApplicationManager.ApiGateway/AliArshadPro.ApplicationManager.ApiGateway.csproj" />
+  <Project Path="AliArshadPro.ApplicationManager.AppHost/AliArshadPro.ApplicationManager.AppHost.csproj" />
+  <Project Path="AliArshadPro.ApplicationManager.ServiceDefaults/AliArshadPro.ApplicationManager.ServiceDefaults.csproj" />
+</Solution>

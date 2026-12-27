@@ -1,0 +1,180 @@
+<div [class]="styleClass()">
+  <label class="block font-bold mb-3" for="">{{ label() }}</label>
+
+  @if (selectors.loading()) {
+    <div class="text-center py-4">
+      <i class="pi pi-spin pi-spinner text-2xl text-primary"></i>
+      <p class="mt-2 text-sm text-gray-600">Loading permissions...</p>
+    </div>
+  } @else {
+    <!-- Search and Controls -->
+    <div class="permission-search p-4 mb-4 bg-gray-50 rounded-lg">
+      <div class="flex gap-2 mb-3">
+        <span class="p-input-icon-left flex-1">
+          <i class="pi pi-search"></i>
+          <!--<input
+            type="text"
+            pInputText
+            placeholder="Search permissions, endpoints, or HTTP verbs..."
+            class="w-full"
+            [value]="searchTerm()"
+            (input)="onSearchChange($event.target?.value || '')" />-->
+        </span>
+        @if (searchTerm()) {
+          <p-button
+            icon="pi pi-times"
+            severity="secondary"
+            variant="outlined"
+            size="small"
+            (onClick)="clearSearch()"
+            pTooltip="Clear search" />
+        }
+      </div>
+
+      @if (searchTerm()) {
+        <div class="text-sm text-gray-600">
+          @if (filteredGroupedPermissions().length === 0) {
+            <span class="flex items-center gap-2">
+              <i class="pi pi-info-circle"></i>
+              No permissions found matching "{{ searchTerm() }}"
+            </span>
+          } @else {
+            <span class="flex items-center gap-2">
+              <i class="pi pi-filter"></i>
+              Showing filtered results for "{{ searchTerm() }}"
+            </span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Permission Groups -->
+    <div class="space-y-4">
+      @for (groupedPermission of filteredGroupedPermissions(); track groupedPermission.applicationId) {
+        <p-panel
+          [collapsed]="!isApplicationExpanded(groupedPermission.applicationId)"
+          [toggleable]="true"
+          (onBeforeToggle)="toggleApplication(groupedPermission.applicationId)"
+          class="permission-app-panel">
+
+          <ng-template pTemplate="header">
+            <div class="flex items-center justify-between w-full pr-4">
+              <div class="flex items-center gap-3">
+                <i class="pi pi-desktop text-lg"></i>
+                <span class="font-semibold text-lg">{{ groupedPermission.applicationName | titlecase }}</span>
+                @if (getSelectedCountForApp().get(groupedPermission.applicationId); as counts) {
+                  <p-badge
+                    [value]="counts.selected + '/' + counts.total"
+                    [severity]="counts.selected === counts.total ? 'success' : counts.selected > 0 ? 'warn' : 'secondary'" />
+                }
+              </div>
+
+              <div class="flex items-center gap-2">
+                <p-button
+                  icon="pi pi-check-square"
+                  severity="success"
+                  variant="outlined"
+                  size="small"
+                  (onClick)="toggleAllPermissionsForApp(groupedPermission.applicationId)"
+                  pTooltip="Toggle all permissions for this application" />
+              </div>
+            </div>
+          </ng-template>
+
+          <div class="space-y-3">
+            @for (service of groupedPermission.services; track service.serviceId) {
+              <p-fieldset
+                [collapsed]="!isServiceExpanded(service.serviceId)"
+                [toggleable]="true"
+                (onBeforeToggle)="toggleService(service.serviceId)"
+                styleClass="permission-service-fieldset">
+
+                <ng-template pTemplate="legend">
+                  <div class="flex items-center gap-3">
+                    <i class="pi pi-server text-primary"></i>
+                    <span class="font-medium">{{ service.serviceName | titlecase }}</span>
+                    @if (getSelectedCountForService().get(service.serviceId); as counts) {
+                      <p-badge
+                        [value]="counts.selected + '/' + counts.total"
+                        [severity]="counts.selected === counts.total ? 'success' : counts.selected > 0 ? 'warn' : 'secondary'"
+                        size="small" />
+                    }
+                    <p-button
+                      icon="pi pi-check-square"
+                      severity="success"
+                      variant="text"
+                      size="small"
+                      (onClick)="toggleAllPermissionsForService(groupedPermission.applicationId, service.serviceId)"
+                      pTooltip="Toggle all permissions for this service" />
+                  </div>
+                </ng-template>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3">
+                  @for (permission of service?.permissions; track permission.id; let i = $index) {
+                    <div
+                      class="permission-item flex items-start gap-3 p-3 border border-gray-200 rounded-lg hover:border-primary-300 transition-all">
+                      <p-checkbox
+                        [formControl]="control()"
+                        [inputId]="generateCheckboxId(groupedPermission.applicationName || '', service.serviceName || '', i)"
+                        [invalid]="isControlInvalid()"
+                        [value]="permission.id" />
+
+                      <div class="flex-1 min-w-0">
+                        <label
+                          class="block font-medium text-sm cursor-pointer hover:text-primary-600 transition-colors"
+                          [for]="generateCheckboxId(groupedPermission.applicationName || '', service.serviceName || '', i)">
+                          {{ permission.name }}
+                        </label>
+
+                        <div class="mt-1 space-y-1">
+                          <div class="flex items-center gap-2 text-xs text-gray-600">
+                            <p-badge
+                              [value]="getHttpVerbName(permission.httpVerb)"
+                              [class]="'http-verb-badge ' + getHttpVerbClass(permission.httpVerb)"
+                              size="small" />
+                            <code class="text-xs bg-gray-100 px-2 py-1 rounded truncate"
+                                  [title]="permission.apiEndpoint">
+                              {{ permission.apiEndpoint }}
+                            </code>
+                          </div>
+
+                          @if (permission.value !== permission.name) {
+                            <div class="text-xs text-gray-500 truncate" [title]="permission.value">
+                              Value: {{ permission.value }}
+                            </div>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </p-fieldset>
+            }
+          </div>
+        </p-panel>
+      }
+
+      @if (!searchTerm() && filteredGroupedPermissions().length === 0) {
+        <div class="text-center py-8 text-gray-500">
+          <i class="pi pi-info-circle text-2xl mb-2"></i>
+          <p>No permissions available</p>
+        </div>
+      }
+    </div>
+  }
+
+  @if (showValidationErrors() && isControlInvalid() && validationErrors()) {
+    <div class="mt-2">
+      @if (validationErrors()?.['required']) {
+        <p-message severity="error" size="small" variant="simple">
+          Please select at least one permission.
+        </p-message>
+      }
+      @if (validationErrors()?.['minlength']) {
+        <p-message severity="error" size="small" variant="simple">
+          Please select at least one permission.
+        </p-message>
+      }
+    </div>
+  }
+</div>

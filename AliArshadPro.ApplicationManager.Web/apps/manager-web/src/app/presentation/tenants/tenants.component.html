@@ -1,0 +1,91 @@
+<p-toolbar class="mb-6">
+  <ng-template #start>
+    <ng-container *appHasPermission="'Permissions.ApplicationTenant.Create'">
+      <p-button pRipple label="New" icon="pi pi-plus" severity="secondary" class="mr-2"
+                (onClick)="openNewTenantDialog()" />
+    </ng-container>
+  </ng-template>
+</p-toolbar>
+
+<p-table
+  #tenantsDt
+  [value]="tenants()"
+  [first]="currentPageNumber()"
+  [rows]="currentPageSize()"
+  [columns]="columns"
+  [totalRecords]="totalRecords()"
+  [paginator]="true"
+  [globalFilterFields]="globalFilterFields"
+  [tableStyle]="{ 'min-width': '75rem' }"
+  [rowHover]="true"
+  dataKey="id"
+  currentPageReportTemplate="Showing {first} to {last} of {totalRecords} tenants"
+  [showCurrentPageReport]="true"
+  [rowsPerPageOptions]="[10, 20, 30, 50, 100]"
+  [loading]="selectors.loading()"
+  (onPage)="pageChange($event)"
+>
+  <ng-template #caption>
+    <div class="flex items-center justify-between">
+      <h5 class="m-0">Manage Tenants</h5>
+      <p-iconfield>
+        <p-inputicon class="pi pi-search" />
+        <input pInputText type="text" (input)="onGlobalFilter(tenantsDt, $event)" placeholder="Search..." />
+      </p-iconfield>
+    </div>
+  </ng-template>
+  <ng-template #header let-columns>
+    <tr>
+      <th scope="row" style="min-width:16rem">#</th>
+      @for (col of columns; track col.name) {
+        @if (col.isSortable) {
+          <th id="{{col.name}}" pSortableColumn="{{col.field}}" style="min-width:16rem">
+            {{ col.header }}
+            <p-sortIcon field="{{col.field}}" />
+          </th>
+        } @else {
+          <th id="{{col.name}}" style="min-width:16rem">{{ col.header }}</th>
+        }
+
+      }
+      <th scope="row" style="min-width: 12rem"></th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-rowData let-columns="columns" let-rowIndex="rowIndex">
+    <tr>
+      <td>{{ rowIndex + 1 }}</td>
+      <td>
+        <p-button
+          label="{{ rowData['organizationName'] }}"
+          variant="text"
+          (onClick)="navigateToTenantDetails(rowData)"
+          class="hover:text-blue-600 cursor-pointer" />
+      </td>
+      <td>
+        <a href="{{ rowData['url'] }}" pButton target="_blank" rel="noopener noreferrer">
+          <span pButtonLabel>{{ rowData['url'] }}</span>
+        </a>
+      </td>
+      <td>
+        {{ rowData['totalUsers'] }}
+      </td>
+      <td>
+        <p-tag [severity]="rowData.isActive | statusSeverity"
+               value="{{ rowData['isActive'] | isActive }}" />
+      </td>
+      <td>
+        <ng-container *appHasPermission="'Permissions.ApplicationTenant.Edit'">
+          <p-button icon="pi pi-pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editTenant(rowData)" />
+        </ng-container>
+        <ng-container *appHasPermission="'Permissions.ApplicationTenant.Delete'">
+          <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true"
+                    (click)="deleteTenant(rowData)" />
+        </ng-container>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-toast key="tenantsToast" [autoZIndex]="true" />
+
+<p-confirmdialog [style]="{ width: '450px' }" />

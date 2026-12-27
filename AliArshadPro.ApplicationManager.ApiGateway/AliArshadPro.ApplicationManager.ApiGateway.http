@@ -1,0 +1,6 @@
+@AliArshadPro.ApplicationAliArshadPro.ApiGateway_HostAddress = http://localhost:5087
+
+GET {{AliArshadPro.ApplicationAliArshadPro.ApiGateway_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

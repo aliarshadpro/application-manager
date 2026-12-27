@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat code coverage">
+        <Configuration>
+          <Exclude>[AliArshadPro.ApplicationAliArshadPro.Persistence]*Migrations*;[AliArshadPro.ApplicationAliArshadPro.Persistence]*ModelSnapshot*</Exclude>
+          <ExcludeByFile>
+            **/bin/**
+            **/obj/**
+            **/*.g.cs
+            **/*.Designer.cs
+            **/*AssemblyInfo.cs
+            **/Migrations/*.cs
+            **/Migrations/**
+            **\Migrations\*.cs
+            **\Migrations\**
+            **/*OpenApi*.g.cs
+            **/*OpenApi*.generated.cs
+            **/Infrastructure/AliArshadPro.ApplicationAliArshadPro.Persistence/Migrations/**
+            **\Infrastructure\AliArshadPro.ApplicationAliArshadPro.Persistence\Migrations\**
+            Infrastructure/AliArshadPro.ApplicationAliArshadPro.Persistence/Migrations/**
+            Infrastructure\AliArshadPro.ApplicationAliArshadPro.Persistence\Migrations\**
+            **/*ModelSnapshot.cs
+            **\*ModelSnapshot.cs
+            **/Microsoft.AspNetCore.OpenApi.SourceGenerators/**
+          </ExcludeByFile>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

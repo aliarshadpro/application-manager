@@ -1,0 +1,42 @@
+<div [class]="styleClass()">
+  <label class="block font-bold mb-3" for="">{{ label() }}</label>
+
+  @if (selectors.loading()) {
+    <div class="text-center py-4">
+      <i class="pi pi-spin pi-spinner text-2xl text-primary"></i>
+      <p class="mt-2 text-sm text-gray-600">Loading roles...</p>
+    </div>
+  } @else {
+    <div class="grid grid-cols-3 gap-4">
+      @for (role of selectors.roles(); track role; let i = $index) {
+        <div class="flex items-center gap-2">
+          <p-checkbox
+            [formControl]="control()"
+            [inputId]="generateCheckboxId(role?.name || '', i)"
+            [invalid]="isControlInvalid()"
+            [value]="role?.id" />
+          <label
+            [for]="generateCheckboxId(role?.name || '', i)"
+            class="cursor-pointer">
+            {{ role?.name }}
+          </label>
+        </div>
+      }
+    </div>
+  }
+
+  @if (showValidationErrors() && isControlInvalid() && validationErrors()) {
+    <div class="mt-2">
+      @if (validationErrors()?.['required']) {
+        <p-message severity="error" size="small" variant="simple">
+          Please select at least one role.
+        </p-message>
+      }
+      @if (validationErrors()?.['minlength']) {
+        <p-message severity="error" size="small" variant="simple">
+          Please select at least one role.
+        </p-message>
+      }
+    </div>
+  }
+</div>
