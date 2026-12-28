@@ -87,22 +87,22 @@ bun run dev          # Windows: uses %PORT%, default port 4200
 bun run dev:default  # Unix: port 4200
 
 # Build
-bun run build        # or: pnpm nx build manager-web
+bun run build        # or: bunx nx build manager-web
 
 # Unit tests (Vitest, not Jest)
-pnpm nx test manager-web
+bunx nx test manager-web
 
 # Run a single test file
-pnpm nx test manager-web --testFile=path/to/file.spec.ts
+bunx nx test manager-web --testFile=path/to/file.spec.ts
 
 # Lint
-pnpm nx lint manager-web
+bunx nx lint manager-web
 
 # E2E tests (Cypress)
-pnpm nx e2e manager-web-e2e
+bunx nx e2e manager-web-e2e
 ```
 
-Prefix `nx` commands with `pnpm` (e.g. `pnpm nx build`) to use the workspace-local Nx.
+Prefix `nx` commands with `bunx` (e.g. `bunx nx build`) to use the workspace-local Nx.
 
 ## Key Configuration
 
@@ -118,7 +118,7 @@ Prefix `nx` commands with `pnpm` (e.g. `pnpm nx build`) to use the workspace-loc
 
 - For navigating/exploring the workspace, invoke the `nx-workspace` skill first - it has patterns for querying projects, targets, and dependencies
 - When running tasks (for example build, lint, test, e2e, etc.), always prefer running the task through `nx` (i.e. `nx run`, `nx run-many`, `nx affected`) instead of using the underlying tooling directly
-- Prefix nx commands with the workspace's package manager (e.g., `pnpm nx build`, `npm exec nx test`) - avoids using globally installed CLI
+- Prefix nx commands with the workspace's package manager (e.g., `bunx nx build`, `npm exec nx test`) - avoids using globally installed CLI
 - You have access to the Nx MCP server and its tools, use them to help the user
 - For Nx plugin best practices, check `node_modules/@nx/<plugin>/PLUGIN.md`. Not all plugins have this file - proceed without it if unavailable.
 - NEVER guess CLI flags - always check nx_docs or `--help` first when unsure

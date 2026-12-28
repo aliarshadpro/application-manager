@@ -159,11 +159,11 @@ bun run dev          # Windows: uses %PORT% (default 4200)
 bun run dev:default  # Unix: port 4200
 
 # Build / test / lint / e2e — prefix nx with the workspace package manager
-pnpm nx build manager-web
-pnpm nx test manager-web                 # Vitest
-pnpm nx test manager-web --testFile=path/to/file.spec.ts
-pnpm nx lint manager-web
-pnpm nx e2e manager-web-e2e              # Cypress
+bunx nx build manager-web
+bunx nx test manager-web                 # Vitest
+bunx nx test manager-web --testFile=path/to/file.spec.ts
+bunx nx lint manager-web
+bunx nx e2e manager-web-e2e              # Cypress
 ```
 
 ## CI/CD
@@ -173,7 +173,7 @@ There is no CI pipeline and nothing is deployed. `aspirate` output (`aspirate-ou
 ## Coding Style
 
 - **C#**: 4-space indent, UTF-8, `PascalCase` for types/methods, `camelCase` for locals/parameters. Run `dotnet format` when in doubt.
-- **TypeScript/HTML/SCSS**: follow Angular defaults; run `pnpm nx lint manager-web`.
+- **TypeScript/HTML/SCSS**: follow Angular defaults; run `bunx nx lint manager-web`.
 - **Admin endpoints** (`/admin/proxy/*`) require `Admin` role — restrict exposure in non-dev environments.
 
 ## Key Configuration
