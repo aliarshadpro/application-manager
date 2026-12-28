@@ -13,8 +13,8 @@ WORKDIR /usr/src/app
 # deps stage - production dependencies only (used by the SSR runtime)
 #
 # - --production excludes devDependencies, keeping the final image slim.
-# - --ignore-scripts prevents lifecycle scripts (e.g. husky prepare) from
-#   running in a Docker environment where there is no git repo.
+# - --ignore-scripts skips dependency lifecycle scripts, which the image
+#   does not need.
 FROM bun AS deps
 COPY package.json bun.lock ./
 RUN --mount=type=cache,target=/root/.bun/install/cache \
